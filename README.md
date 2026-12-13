@@ -1,7 +1,6 @@
-
 # Trình phát nhạc và danh sách phát
 
-Dự án xây dựng ứng dụng quản lý danh sách phát (`Playlist`) và trình phát nhạc mô phỏng theo giao diện Spotify, cho phép lưu trữ và thao tác linh hoạt trên danh sách bài hát bằng **danh sách móc nối đôi vòng**, quản lý hàng đợi phát tiếp (**FIFO**) và lịch sử nghe (**LIFO**). Hệ thống đồng thời tích hợp các thuật toán sắp xếp (Merge Sort), tìm kiếm tuần tự, xáo trộn (Fisher–Yates) và thống kê tổng thời lượng theo nghệ sĩ bằng cây tìm kiếm nhị phân (BST), đi kèm bộ thực nghiệm đánh giá hiệu năng và trực quan hóa dữ liệu trên tập dữ liệu lớn.
+Dự án xây dựng ứng dụng quản lý danh sách phát (`Playlist`) và trình phát nhạc mô phỏng theo giao diện Spotify, cho phép lưu trữ và thao tác linh hoạt trên danh sách bài hát bằng **danh sách móc nối đôi vòng**, quản lý hàng đợi phát tiếp (**FIFO**) và lịch sử nghe (**LIFO**). Hệ thống tổng thể hướng tới tích hợp các thuật toán sắp xếp, tìm kiếm, xáo trộn và thống kê theo nghệ sĩ, đi kèm kiểm thử và đánh giá hiệu năng.
 
 ---
 
@@ -21,7 +20,7 @@ Dự án xây dựng ứng dụng quản lý danh sách phát (`Playlist`) và t
 
 ## Các file hiện có trên nhánh `nguoi-1-cau-truc-du-va-phat-nhac`
 
-Hiện tại các file mã nguồn và kiểm thử đang nằm tại thư mục gốc của nhánh:
+Hiện tại các file mã nguồn và kiểm thử trên nhánh đang nằm tại thư mục gốc:
 
 | File | Nhóm chức năng | Mô tả vai trò |
 | :--- | :--- | :--- |
@@ -38,7 +37,8 @@ Hiện tại các file mã nguồn và kiểm thử đang nằm tại thư mục
 
 ---
 
-## Lưu ý khi gộp nhánh (`merge`) & Phát triển tiếp
+## Chạy kiểm thử & Lưu ý khi gộp nhánh (`merge`)
 
-- **Đồng bộ cấu trúc thư mục:** Khi gộp vào nhánh chính hoặc hoàn thiện cấu trúc theo thiết kế tổng thể của dự án, các file trên có thể được đưa về đúng các thư mục `models/`, `core/`, `tests/` và cập nhật lại câu lệnh `import` cho đồng bộ với các module khác của nhóm.
-- **Chạy kiểm thử cục bộ:** Sử dụng `unittest` hoặc `pytest` tại thư mục chứa mã nguồn để chạy `test_playlist.py` và `test_player.py` sau khi cập nhật hoặc di chuyển file.
+- **Chạy unit test tại thư mục gốc hiện tại:**
+  ```bash
+  python -m unittest test_playlist.py test_player.py
