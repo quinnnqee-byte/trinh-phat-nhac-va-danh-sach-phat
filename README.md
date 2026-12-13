@@ -20,25 +20,25 @@ Dự án xây dựng ứng dụng quản lý danh sách phát (`Playlist`) và t
 
 ## Các file hiện có trên nhánh `nguoi-1-cau-truc-du-va-phat-nhac`
 
-Hiện tại các file mã nguồn và kiểm thử trên nhánh đang nằm tại thư mục gốc:
+Các file mã nguồn và kiểm thử trên nhánh đã được sắp xếp theo cấu trúc thư mục:
 
 | File | Nhóm chức năng | Mô tả vai trò |
 | :--- | :--- | :--- |
 | `__init__.py` | Package | Khai báo package cho các module hiện có. |
-| `song.py` | Models | Định nghĩa đối tượng/thông tin bài hát. |
-| `node.py` | Models | Định nghĩa nút liên kết dùng cho cấu trúc dữ liệu danh sách. |
-| `playlist.py` | Core | Quản lý danh sách phát bằng danh sách móc nối đôi vòng. |
-| `play_queue.py` | Core | Quản lý hàng đợi phát tiếp theo theo cơ chế FIFO. |
-| `history.py` | Core | Quản lý lịch sử bài hát đã phát theo cơ chế LIFO. |
-| `player.py` | Core | Điều phối trạng thái và thao tác phát nhạc, chuyển bài, chế độ lặp, con trỏ và sắp xếp/xáo trộn. |
-| `test_playlist.py` | Tests | Unit test kiểm thử các thao tác và trạng thái của `Playlist`. |
-| `test_player.py` | Tests | Unit test kiểm thử luồng hoạt động của `Player` và các thành phần liên quan. |
+| `models/song.py` | Models | Định nghĩa đối tượng/thông tin bài hát. |
+| `models/node.py` | Models | Định nghĩa nút liên kết dùng cho cấu trúc dữ liệu danh sách. |
+| `core/playlist.py` | Core | Quản lý danh sách phát bằng danh sách móc nối đôi vòng. |
+| `core/play_queue.py` | Core | Quản lý hàng đợi phát tiếp theo theo cơ chế FIFO. |
+| `core/history.py` | Core | Quản lý lịch sử bài hát đã phát theo cơ chế LIFO. |
+| `core/player.py` | Core | Điều phối trạng thái và thao tác phát nhạc, chuyển bài, chế độ lặp, con trỏ và sắp xếp/xáo trộn. |
+| `tests/test_playlist.py` | Tests | Unit test kiểm thử các thao tác và trạng thái của `Playlist`. |
+| `tests/test_player.py` | Tests | Unit test kiểm thử luồng hoạt động của `Player` và các thành phần liên quan. |
 | `README.md` | Docs | Tài liệu giới thiệu dự án, phân công và mô tả các module trên nhánh. |
 
 ---
 
 ## Chạy kiểm thử & Lưu ý khi gộp nhánh (`merge`)
 
-- **Chạy unit test tại thư mục gốc hiện tại:**
+- **Chạy unit test:**
   ```bash
-  python -m unittest test_playlist.py test_player.py
+  python -m unittest discover -s tests
