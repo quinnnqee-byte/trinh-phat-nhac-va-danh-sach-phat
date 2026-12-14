@@ -90,6 +90,8 @@ def _sort_linked(head,key):
     mid=_split_middle(head)
     left=_sort_linked(head,key)
     right=_sort_linked(mid,key)
+    return _merge_lists(left,right,key)
+
 def _split_middle(head):
     slow=head
     fast=head.next

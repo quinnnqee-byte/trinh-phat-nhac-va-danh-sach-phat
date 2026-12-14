@@ -9,7 +9,7 @@ def linear_search(playlist,keyword,exact=False):
         return results
     start=playlist.head
     node=start
-    while node is None:
+    while node is not None:
         name=normalize_text(node.song.name)
         if (name==kw) if exact else (kw in name):
             results.append(node)

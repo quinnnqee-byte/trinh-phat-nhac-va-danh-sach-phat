@@ -7,7 +7,7 @@ def make_rng(rng=None, seed=None):
 def fisher_yates (arr,rng=None,seed=None,start=0):
     r=make_rng(rng,seed)
     for i in range(len(arr)-1,start,-1):
-        j=r.randiant(start,i)
+        j=r.randint(start,i)
         arr[i],arr[j]=arr[j],arr[i]
     return arr
 def shuffle_playlist(playlist,playing=None,rng=None,seed=None):
