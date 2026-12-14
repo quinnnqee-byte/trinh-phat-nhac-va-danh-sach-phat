@@ -8,7 +8,7 @@ class Playlist:
         self.tail = None
         self.size = 0
 
-    def is_empty(self):
+    def is_empty(self): 
         return self.size == 0
 
     def add_song(self, song, after=None):
@@ -31,7 +31,7 @@ class Playlist:
             self.head.prev = new_node
             self.tail = new_node
         else:
-            # Chèn sau Node `after`
+            # Thêm sau Node `after`
             next_node = after.next
             after.next = new_node
             new_node.prev = after
