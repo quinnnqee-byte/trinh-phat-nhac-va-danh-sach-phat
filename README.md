@@ -80,6 +80,4 @@ python -m unittest discover -s tests -t . -v
    Dùng `integration.shuffle_adapter` (hoặc đổi tên tham số cho khớp).
 3. `get_search_function` ném `ValueError(...)` không có nội dung thông báo.
 
-## Bản P3 cải tiến
 
-GUI có phân trang 200 dòng và cache danh sách khi chuyển bài. Đây là mô phỏng trạng thái phát, không phát âm thanh. Previous giữ nguyên quy tắc context của Player gốc. Kiểm định Shuffle dùng xấp xỉ, không chứng minh mọi hoán vị đồng xác suất. Benchmark đo riêng thuật toán, không tính dựng playlist.
