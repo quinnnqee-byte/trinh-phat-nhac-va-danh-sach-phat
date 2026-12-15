@@ -1,0 +1,27 @@
+test_array_matches_linked (test_integration.AdditionalTests.test_array_matches_linked) ... ok
+test_fixed_shuffle (test_integration.AdditionalTests.test_fixed_shuffle) ... ok
+test_invalid_parameters (test_integration.AdditionalTests.test_invalid_parameters) ... ok
+test_removed_playing_not_reinserted_in_history (test_integration.AdditionalTests.test_removed_playing_not_reinserted_in_history) ... ok
+test_bad_rows_are_reported_not_fatal (test_integration.CsvTests.test_bad_rows_are_reported_not_fatal) ... ok
+test_fatal_errors (test_integration.CsvTests.test_fatal_errors) ... ok
+test_roundtrip_vietnamese (test_integration.CsvTests.test_roundtrip_vietnamese) ... ok
+test_benchmark_row (test_integration.ExperimentTests.test_benchmark_row) ... ok
+test_shuffle_frequency_detects_bias (test_integration.ExperimentTests.test_shuffle_frequency_detects_bias) ... ok
+test_bad_args (test_integration.GeneratorTests.test_bad_args) ... ok
+test_deterministic_and_has_duplicates (test_integration.GeneratorTests.test_deterministic_and_has_duplicates) ... ok
+test_next_stops_when_repeat_off (test_integration.PlayerFlowTests.test_next_stops_when_repeat_off) ... ok
+test_queue_has_priority_then_previous (test_integration.PlayerFlowTests.test_queue_has_priority_then_previous) ... ok
+test_remove_playing_song_then_shuffle_and_sort (test_integration.PlayerFlowTests.test_remove_playing_song_then_shuffle_and_sort) ... ok
+test_remove_song_cleans_history (test_integration.PlayerFlowTests.test_remove_song_cleans_history)
+Kiểm tra lớp tích hợp P3 loại bài đã xóa khỏi lịch sử. ... ok
+test_repeat_all_wraps_and_repeat_one (test_integration.PlayerFlowTests.test_repeat_all_wraps_and_repeat_one) ... ok
+test_shuffle_keeps_playing_first_and_all_nodes (test_integration.SortShuffleStatsTests.test_shuffle_keeps_playing_first_and_all_nodes) ... ok
+test_sort_each_criterion (test_integration.SortShuffleStatsTests.test_sort_each_criterion) ... ok
+test_stats_consistent_with_playlist (test_integration.SortShuffleStatsTests.test_stats_consistent_with_playlist) ... ok
+test_invalid (test_integration.ValidatorTests.test_invalid) ... ok
+test_valid_forms (test_integration.ValidatorTests.test_valid_forms) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.092s
+
+OK
