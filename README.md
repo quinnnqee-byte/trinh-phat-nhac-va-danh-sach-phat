@@ -1,3 +1,4 @@
+ nguoi-3-du-lieu-giao-dien-thuc-nghiem
 # Trình phát nhạc mô phỏng (Playlist danh sách đôi vòng)
 
 Dự án cài đặt trình phát nhạc bằng các cấu trúc dữ liệu tự viết: danh sách liên kết đôi vòng
@@ -5,8 +6,6 @@ Dự án cài đặt trình phát nhạc bằng các cấu trúc dữ liệu t�
 Fisher-Yates và tìm kiếm tuyến tính.
 
 ## Cấu trúc thư mục
-
-```
 models/       Song, Node
 core/         playlist.py, player.py, play_queue.py, history.py
 algorithms/   sorting.py, searching.py, shuffle.py, bst.py, statistics.py
@@ -17,34 +16,32 @@ tests/        test_integration.py
 integration.py  adapter nối Player.shuffle với shuffle_playlist
 main.py       điểm khởi chạy
 results/      CSV và ảnh PNG sinh ra khi chạy thực nghiệm
-```
-
 ## Cài đặt
 
 Yêu cầu Python 3.10+.
 
-```bash
+bash
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-```
+
 
 ## Chạy chương trình
 
 Luôn chạy **từ thư mục gốc của dự án**.
 
-```bash
+bash
 python main.py                              # GUI, 30 bài ngẫu nhiên
 python main.py --csv results/songs.csv      # nạp từ file CSV
 python main.py --generate 500 --seed 7      # sinh 500 bài
 python main.py --cli                        # menu dòng lệnh (không cần tkinter)
-```
+
 
 ### Định dạng CSV
 
 UTF-8 (có hoặc không BOM), dòng đầu là tiêu đề:
 
-```csv
+csv
 name,artist,duration
 Nơi Này Có Anh,Sơn Tùng M-TP,260
 Lạc Trôi,Sơn Tùng M-TP,3:52
@@ -80,4 +77,7 @@ python -m unittest discover -s tests -t . -v
    Dùng `integration.shuffle_adapter` (hoặc đổi tên tham số cho khớp).
 3. `get_search_function` ném `ValueError(...)` không có nội dung thông báo.
 
+
+Phần merge_sort array lấy làm dữ liệu cho benchmark
+ develop-tich-hop-thu
 
