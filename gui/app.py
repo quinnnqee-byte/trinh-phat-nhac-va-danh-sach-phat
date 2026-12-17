@@ -2,6 +2,7 @@
 
 Với playlist lớn chỉ hiển thị một cửa sổ WINDOW dòng quanh bài đang phát để GUI không bị đơ.
 """
+
 import tkinter as tk
 from tkinter import filedialog, messagebox, simpledialog, ttk
 
@@ -14,6 +15,7 @@ from data.csv_handler import CSVError, load_playlist, songs_to_playlist
 from data.generator import generate_songs
 from data.validator import validate_song
 from integration import shuffle_adapter
+from merge_playlist import merge_csv
 
 WINDOW = 200  # số dòng tối đa hiển thị cùng lúc
 SORT_CHOICES = {"Tên bài": "name", "Nghệ sĩ": "artist", "Thời lượng": "duration"}
@@ -40,11 +42,12 @@ class MusicApp:
     def _build_ui(self):
         top = ttk.Frame(self.root, padding=4)
         top.pack(fill="x")
-        for text, cmd in (("Mở CSV", self.open_csv), ("Tạo dữ liệu mẫu", self.generate),
+        for text, cmd in (("Mở CSV", self.open_csv), ("Gộp playlist", self.merge_from_csv),
+                          ("Tạo dữ liệu mẫu", self.generate),
                           ("Thêm bài", self.add_song), ("Xóa bài đã chọn", self.remove_selected),
                           ("Thống kê nghệ sĩ", self.show_stats)):
             ttk.Button(top, text=text, command=cmd).pack(side="left", padx=2)
-
+            
         search = ttk.Frame(self.root, padding=(4, 0))
         search.pack(fill="x")
         ttk.Label(search, text="Tìm theo tên:").pack(side="left")
@@ -161,6 +164,38 @@ class MusicApp:
             more = f"\n... và {len(errors) - 10} lỗi khác" if len(errors) > 10 else ""
             messagebox.showwarning("Có dòng bị bỏ qua", "\n".join(errors[:10]) + more)
 
+    def merge_from_csv(self):
+
+        """Gộp playlist B (file CSV) vào cuối playlist hiện tại, giữ nguyên hàng đợi và lịch sử."""
+
+        path = filedialog.askopenfilename(title="Chọn playlist B để gộp vào playlist hiện tại",
+
+                                          filetypes=[("CSV", "*.csv"), ("Tất cả", "*.*")])
+
+        if not path:
+
+            return
+
+        try:
+
+            added, skipped, errors = merge_csv(self.player, path)
+
+        except CSVError as exc:
+
+            messagebox.showerror("Lỗi đọc file", str(exc))
+
+            return
+
+        self.refresh(follow=False)
+
+        msg = f"Đã thêm {added} bài vào cuối playlist.\nBỏ qua {skipped} bài trùng."
+
+        if errors:
+
+            msg += f"\n{len(errors)} dòng lỗi bị bỏ qua:\n" + "\n".join(errors[:5])
+
+        messagebox.showinfo("Gộp playlist", msg)
+
     def generate(self):
         n = simpledialog.askinteger("Dữ liệu mẫu", "Số bài hát (1 - 100000):", minvalue=1, maxvalue=100000, parent=self.root)
         if n:
@@ -255,3 +290,4 @@ def run(playlist):
     root = tk.Tk()
     MusicApp(root, playlist)
     root.mainloop()
+
