@@ -1,0 +1,10 @@
+ .gitignore             |   2 [32m+[m
+ core/history.py        |  57 [32m++++++++++++++++++++[m
+ core/play_queue.py     |  71 [32m++++++++++++++++++++++++[m
+ core/player.py         | 144 [32m+++++++++++++++++++++++++++++++++++++++++++++++++[m
+ core/playlist.py       | 142 [32m++++++++++++++++++++++++++++++++++++++++++++++++[m
+ models/node.py         |   8 [32m+++[m
+ models/song.py         |  15 [32m++++++[m
+ tests/test_player.py   | 116 [32m+++++++++++++++++++++++++++++++++++++++[m
+ tests/test_playlist.py | 138 [32m+++++++++++++++++++++++++++++++++++++++++++++++[m
+ 9 files changed, 693 insertions(+)
