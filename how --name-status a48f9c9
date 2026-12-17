@@ -1,0 +1,18 @@
+[33mcommit a48f9c9ea49a4551d419dec2d6d0571e94b4f81f[m[33m ([m[1;31morigin/nguoi-2-thuat-toan[m[33m, [m[1;32mnguoi-2-thuat-toan[m[33m)[m
+Author: Nguyen Quynh Anh <quinnnqee@gmail.com>
+Date:   Thu Dec 17 11:56:54 2026 +0700
+
+    Xóa phần code 1 tải về sau khi xong code 2
+
+ core/__pycache__/playlist.cpython-312.pyc | Bin [31m6217[m -> [32m0[m bytes
+ core/history.py                           |  57 [31m------------[m
+ core/play_queue.py                        |  71 [31m---------------[m
+ core/player.py                            | 144 [31m------------------------------[m
+ core/playlist.py                          | 142 [31m-----------------------------[m
+ models/__pycache__/node.cpython-312.pyc   | Bin [31m735[m -> [32m0[m bytes
+ models/__pycache__/song.cpython-312.pyc   | Bin [31m1637[m -> [32m0[m bytes
+ models/node.py                            |   8 [31m--[m
+ models/song.py                            |  15 [31m----[m
+ tests/test_player.py                      | 114 [31m-----------------------[m
+ tests/test_playlist.py                    | 138 [31m----------------------------[m
+ 11 files changed, 689 deletions(-)
